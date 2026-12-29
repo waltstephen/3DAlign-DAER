@@ -1,0 +1,33 @@
+{
+ "model": "ULIP-2 PointBERT, 10k xyzrgb, OpenCLIP ViT-bigG-14, pre-trained on ULIP-Objaverse + ULIP-ShapeNet (official Salesforce release, CVPR 2024 version)",
+ "checkpoint": "https://huggingface.co/datasets/SFXX/ulip/resolve/main/ULIP-2/pretrained_models/ULIP-2-PointBERT-10k-xyzrgb-pc-vit_g-objaverse_shapenet-pretrained.pt",
+ "text_tower": "OpenCLIP ViT-bigG-14 laion2b_s39b_b160k",
+ "prompt": "modelnet40_64",
+ "results": {
+  "lvis": {
+   "n": 46205.0,
+   "top1": 50.56379318237305,
+   "top3": 72.10258483886719,
+   "top5": 79.03907012939453
+  },
+  "mn40": {
+   "n": 2468.0,
+   "top1": 84.15721130371094,
+   "top3": 95.50243377685547,
+   "top5": 97.2852554321289
+  },
+  "sonn": {
+   "n": 2890.0,
+   "top1": 65.95155334472656,
+   "top3": 86.19377136230469,
+   "top5": 92.90657806396484
+  }
+ },
+ "results_top5_files": {
+  "lvis": {
+   "top1": 50.56595606536089,
+   "top3": 72.1069148360567,
+   "top5": 79.04122930418785
+  }
+ }
+}

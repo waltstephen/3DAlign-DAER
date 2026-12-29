@@ -1,0 +1,29 @@
+# 3DAlign-DAER phases 1b and 2: the 3D embedding is the DAP pooling over the fine-tuned and frozen token groups
+# (src/daer/models/dap.py); the MCTS attention policy (src/daer/mcts/attention.py) edits its between-group
+# calibration from model.dap.mcts_start_step on.
+#   phase 1b (configs/daer_phase1b.sh): model.dap.gate_trainable=true, policy off
+#   phase 2  (configs/daer.sh):         model.dap.gate_trainable=false model.dap.mcts_start_step=300
+defaults: daer.yaml
+
+model:
+  dap:
+    n_queries: 8
+    key_dim: 256
+    sources: [student, teacher]
+    levels: [[128, 8], [32, 8]]
+    lr: 2.0e-3
+    gate_lr: 1.0e-2
+    gate_init: equal
+    gate_trainable: true
+    mcts_start_step: 1000000000
+    search_every: 10
+    mcts: {budget: 100, c_uct: 1.5, rollout_depth: 5, max_depth: 3, actions: structured, delta: 0.3, max_abs: 8.0,
+           n_masks: 8, mask_frac: 0.1}
+    alpha: 0.5
+    reward_norm: search
+    accept_positive: true
+    reward_sets: [shapenet_cat]
+    reward_per_class: 20
+    reward_t2s_shapes: 300
+    reward_refresh: 20
+    reward_batch: 32

@@ -1,0 +1,1 @@
+{"res": 224, "depth": 8, "obj_ratio": 0.8, "depth_bias": 0.2, "pool_z": 1, "pool_xy": 7, "ksize": 3, "sigma_s": 3.0}

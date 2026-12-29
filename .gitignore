@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+# default locations of data, weights, caches and checkpoints (src/daer/paths.py)
+/data
+/models
+/checkpoints
+/work
+/runs/*/ckpt
+lightning_logs/
+.DS_Store
+.idea/
+.vscode/

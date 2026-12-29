@@ -1,0 +1,14 @@
+# 3DAlign-DAER (Python >= 3.10). Install the torch build matching your CUDA version first (https://pytorch.org);
+# training and evaluation used torch 2.7.1 + CUDA 12.6 on A100 GPUs.
+torch>=2.1
+pytorch-lightning>=2.1
+timm>=0.9
+open_clip_torch>=2.24
+safetensors
+numpy
+pyyaml
+huggingface_hub
+# CPU tests
+pytest
+# ANN rows of the 1M-object retrieval benchmark (src/daer/retrieval/ann.py): pip install -e .[ann]
+# (faiss-cpu==1.8.0, diskannpy==0.7.0, numpy<2; diskannpy 0.7.0 wheels are built against numpy 1.x)

@@ -1,0 +1,56 @@
+# 3DAlign-DAER: Uni3D-g point tower + OpenCLIP EVA02-E-14-plus text tower + HAF, with the phase-1 training settings
+# (launched by configs/daer_phase1.sh). ${DAER_DATA} / ${DAER_MODELS} default to data/ and models/ of the repository
+# (src/daer/paths.py). Any key can be overridden on the command line as key.sub=value.
+seed: 42
+
+data:
+  batch_size: 64            # per GPU
+  num_workers: 10
+  use_augment: true
+  dataset:
+    root: ${DAER_DATA}/corpus   # packed corpus (scripts/pack_corpus.py + scripts/build_splits.py)
+    n_points: 10000             # xyz + rgb points per object
+    rgb_drop_prob: 0.5
+    limit: {val: 2048}
+
+model:
+  embed_dim: 1024
+  point_encoder_kind: uni3d
+  point_encoder:
+    pc_model: eva_giant_patch14_560
+    pc_feat_dim: 1408
+    pc_encoder_dim: 512
+    num_group: 512
+    group_size: 64
+    ckpt: ${DAER_MODELS}/uni3d/uni3d-g/model.pt
+    n_frozen_blocks: 32     # train the top 8 of 40 blocks + norms + projection
+  haf_levels: [[512, 1], [128, 8], [32, 8]]   # patch tokens + two FPS / kNN max-pooled levels
+  text_encoder: openclip
+  text_encoder_kwargs:
+    model_name: EVA02-E-14-plus
+    weights: ${DAER_MODELS}/eva02_e14p/open_clip_model.safetensors
+  haf: {n_heads: 8, dropout: 0.1}
+  haf_weight: 0.5
+  temperature: 0.017817     # learnable logit scale, initialised at 1 / 0.017817 = 56.1
+  distill_weight: 1.0
+  lr: 1.0e-4                # AdamW(0.9, 0.98), weight decay 0.05, linear warm-up + cosine
+  weight_decay: 0.05
+  betas: [0.9, 0.98]
+  warmup_steps: 500
+  total_steps: 4500
+  gather_negatives: true
+
+trainer:
+  max_steps: 1500
+  accelerator: gpu
+  devices: 8
+  num_nodes: 1
+  strategy: ddp
+  precision: bf16-mixed
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  val_check_interval: 1000
+  check_val_every_n_epoch: null
+  limit_val_batches: 4
+  num_sanity_val_steps: 0
+  enable_progress_bar: false

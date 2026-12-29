@@ -1,0 +1,33 @@
+{
+ "model": "Uni3D-B (ensembled, with LVIS)",
+ "checkpoint": "https://huggingface.co/BAAI/Uni3D/resolve/main/modelzoo/uni3d-b/model.pt",
+ "text_tower": "EVA02-E-14-plus (laion2b_s9b_b144k), as Uni3D",
+ "prompt": "modelnet40_64",
+ "results": {
+  "lvis": {
+   "n": 46205.0,
+   "top1": 51.78876495361328,
+   "top3": 74.05908966064453,
+   "top5": 80.79644775390625
+  },
+  "mn40": {
+   "n": 2468.0,
+   "top1": 86.02107238769531,
+   "top3": 96.43436431884766,
+   "top5": 97.97406768798828
+  },
+  "sonn": {
+   "n": 2890.0,
+   "top1": 63.910037994384766,
+   "top3": 82.73356628417969,
+   "top5": 90.27681732177734
+  }
+ },
+ "results_top5_files": {
+  "lvis": {
+   "top1": 51.7844389135375,
+   "top3": 74.05475597879018,
+   "top5": 80.79645060058436
+  }
+ }
+}

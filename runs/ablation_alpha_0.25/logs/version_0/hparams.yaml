@@ -1,0 +1,76 @@
+betas:
+- 0.9
+- 0.98
+dap:
+  accept_positive: true
+  alpha: 0.25
+  gate_init: equal
+  gate_lr: 0.01
+  gate_trainable: false
+  key_dim: 256
+  levels:
+  - - 128
+    - 8
+  - - 32
+    - 8
+  lr: 0.002
+  mcts:
+    actions: structured
+    budget: 100
+    c_uct: 1.5
+    delta: 0.3
+    mask_frac: 0.1
+    max_abs: 8.0
+    max_depth: 3
+    n_masks: 8
+    rollout_depth: 5
+  mcts_start_step: 300
+  n_queries: 8
+  reward_batch: 32
+  reward_norm: search
+  reward_per_class: 20
+  reward_refresh: 20
+  reward_sets:
+  - shapenet_cat
+  reward_t2s_shapes: 300
+  search_every: 10
+  sources:
+  - student
+  - teacher
+distill_weight: 1.0
+embed_dim: 1024
+gather_negatives: true
+haf:
+  dropout: 0.1
+  n_heads: 8
+haf_levels:
+- - 512
+  - 1
+- - 128
+  - 8
+- - 32
+  - 8
+haf_weight: 0.5
+lr: 0.0001
+mcts: null
+mcts_start_step: 2000
+point_encoder:
+  ckpt: models/uni3d/uni3d-g/model.pt
+  group_size: 64
+  n_frozen_blocks: 32
+  num_group: 512
+  pc_encoder_dim: 512
+  pc_feat_dim: 1408
+  pc_model: eva_giant_patch14_560
+point_encoder_kind: uni3d
+reward: hybrid
+reward_alpha: 0.5
+reward_kwargs: {}
+temperature: 0.017817
+text_encoder: openclip
+text_encoder_kwargs:
+  model_name: EVA02-E-14-plus
+  weights: models/eva02_e14p/open_clip_model.safetensors
+total_steps: 1300
+warmup_steps: 100
+weight_decay: 0.05

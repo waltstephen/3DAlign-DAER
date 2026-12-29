@@ -1,0 +1,59 @@
+{
+ "n_gallery": 1000000,
+ "n_queries": 5000,
+ "rows": {
+  "knn": {
+   "R@1": 3.0,
+   "R@5": 8.559999999999999,
+   "R@10": 12.02,
+   "similarity": "cosine"
+  },
+  "ivf": {
+   "R@1": 2.76,
+   "R@5": 7.8,
+   "R@10": 10.879999999999999,
+   "similarity": "cosine",
+   "k": 200,
+   "params": {
+    "nlist": 4096,
+    "nprobe": 64
+   },
+   "threads": 32,
+   "build_s": 398.0644381046295,
+   "latency_ms": 0.7575857162475587
+  },
+  "hnsw": {
+   "R@1": 3.0,
+   "R@5": 8.52,
+   "R@10": 11.92,
+   "similarity": "cosine",
+   "k": 200,
+   "params": {
+    "M": 32,
+    "efConstruction": 200,
+    "efSearch": 256
+   },
+   "threads": 32,
+   "build_s": 249.17669463157654,
+   "latency_ms": 0.3206954479217529
+  },
+  "diskann": {
+   "R@1": 3.02,
+   "R@5": 8.5,
+   "R@10": 11.98,
+   "similarity": "cosine",
+   "k": 200,
+   "params": {
+    "R": 64,
+    "L_build": 100,
+    "L_search": 256,
+    "beam_width": 4,
+    "search_memory_gb": 2.0,
+    "pq_disk_bytes": 0
+   },
+   "threads": 32,
+   "build_s": 3993.4684360027313,
+   "latency_ms": 0.6629624843597413
+  }
+ }
+}
